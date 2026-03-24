@@ -1,0 +1,72 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="book">
+      <button class="card cover"></button>
+      <button class="card page">
+        <div class="back"></div>
+        <div class="front">
+          <p><strong>Page 2</strong></p>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi,
+            illo fuga? Enim adipisci ducimus veniam.
+          </p>
+        </div>
+      </button>
+      <button class="card page">
+        <div class="back"></div>
+        <div class="front">
+          <p><strong>PAGE 1</strong></p>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis
+            excepturi eveniet magni perferendis unde sed.
+          </p>
+        </div>
+      </button>
+      <button class="card cover">
+        <div class="back"></div>
+        <div class="front"><p>CSS Book</p></div>
+      </button>
+    </div>
+
+    <script>
+      const rawPageElems = document.getElementsByClassName("card");
+      const pages = Array.from(rawPageElems);
+      const updateZPositions = (arr) =>
+        arr.forEach((element, i) => {
+          element.style.zIndex =
+            element.getAttribute("isFlipped") === "true" ? -i : i;
+        });
+
+      pages.slice(1).forEach((p, i) => {
+        p.style.zIndex = i;
+        p.setAttribute("isFlipped", "false");
+        p.addEventListener("click", () => {
+          p.classList.remove("flip-to-prev", "flip-to-next");
+          if (p.getAttribute("isFlipped") === "true") {
+            p.classList.add("flip-to-prev");
+            p.setAttribute("isFlipped", "false");
+          } else {
+            p.classList.add("flip-to-next");
+            p.setAttribute("isFlipped", "true");
+          }
+          setTimeout(() => {
+            updateZPositions(pages);
+          }, 0.1167);
+        });
+      });
+    </script>
+  </body>
+</html>
